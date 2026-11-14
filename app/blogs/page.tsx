@@ -1,4 +1,4 @@
-﻿import blogs from '../services/blogs'
+﻿import { blogs } from '../services/blogs'
 
 const Blogs = () => {
   return (
