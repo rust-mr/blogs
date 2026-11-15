@@ -1,4 +1,6 @@
 ﻿import { blogs } from '../services/blogs'
+import Link from "next/link"
+
 
 const Blogs = () => {
   return (
@@ -7,7 +9,7 @@ const Blogs = () => {
       <ul>
         {blogs.map(blog => (
           <li key={blog.id}>
-            {blog.title} {blog.author} {blog.url} {blog.likes}
+            <Link href={`/blogs/${blog.id}`} >{blog.title}</Link>
           </li>
         ))}
       </ul>
