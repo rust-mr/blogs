@@ -17,7 +17,7 @@ const BlogDetails = async ({ params }: { params: Params }) => {
         <div>
             <h2>{blog.title}</h2>
             <h3>{blog.author}</h3>
-            <h4>{blog.url}</h4>
+            <a href={blog.url}>Link</a>
             <form action={likeBlog}>
                 <input type="hidden" name="id" value={blog.id} />
                 <button type="submit">
