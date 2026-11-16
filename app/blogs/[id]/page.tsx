@@ -1,6 +1,7 @@
 ﻿import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { getBlogById } from "../../services/blogs"
+import { likeBlog } from "../../actions/blogs"
 
 type Params = Promise<{ id: string }>
 
@@ -17,7 +18,13 @@ const BlogDetails = async ({ params }: { params: Params }) => {
             <h2>{blog.title}</h2>
             <h3>{blog.author}</h3>
             <h4>{blog.url}</h4>
-            <h4>Likes: {blog.likes}</h4>
+            <form action={likeBlog}>
+                <input type="hidden" name="id" value={blog.id} />
+                <button type="submit">
+                    Like
+                </button>
+                <h4>Likes: {blog.likes}</h4>
+            </form>
         </div>
     )
 }
