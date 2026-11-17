@@ -57,3 +57,7 @@ export const buttonLike = (id: number) => {
         blog.likes += 1;
     }
 }
+
+export const getBlogs = () => {
+    return blogs.sort((a, b) => b.likes - a.likes)
+}
