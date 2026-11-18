@@ -1,18 +1,16 @@
-﻿import { getBlogs } from '../services/blogs'
-import Link from "next/link"
-
+﻿import { Suspense } from 'react'
+import { getBlogs } from '../services/blogs'
+import BlogList from './BlogList'
 
 const Blogs = () => {
+  const allBlogs = getBlogs();
+
   return (
     <div>
       <h2>Blogs</h2>
-      <ul>
-        {getBlogs().map(blog => (
-          <li key={blog.id}>
-            <Link href={`/blogs/${blog.id}`} >{blog.title}</Link>
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p>Loading blogs...</p>}>
+        <BlogList blogs={allBlogs} />
+      </Suspense>
     </div>
   )
 }
