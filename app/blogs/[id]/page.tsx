@@ -7,7 +7,7 @@ type Params = Promise<{ id: string }>
 
 const BlogDetails = async ({ params }: { params: Params }) => {
     const { id } = await params
-    const blog = getBlogById(Number(id))
+    const blog = await getBlogById(Number(id))
 
     if (!blog) {
         notFound()
