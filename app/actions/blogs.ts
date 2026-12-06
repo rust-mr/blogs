@@ -6,10 +6,10 @@ import { addBlog, buttonLike } from "../services/blogs"
 
 export const createBlog = async (formData: FormData) => {
     const title = formData.get("title") as string
-    const author = formData.get("author") as string
+    const userId = Number(formData.get("userId"))
     const url = formData.get("url") as string
 
-    await addBlog(title, author, url)
+    await addBlog(title, userId, url)
 
     revalidatePath("/blogs")
     redirect("/blogs")

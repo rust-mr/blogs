@@ -1,10 +1,18 @@
 ﻿import { desc, eq } from "drizzle-orm"
 import { db } from "../../db"
-import { blogs } from "../../db/schema"
+import { blogs, users } from "../../db/schema"
 
 
-export const addBlog = async (title: string, author: string, url: string) => {
-    await db.insert(blogs).values({ title, author, url })
+export const addBlog = async (title: string, userId: number, url: string) => {
+    const user = await db.query.users.findFirst({
+        where: eq(users.id, userId),
+    })
+
+    if (!user) {
+        throw new Error(`User with id ${userId} not found`)
+    }
+
+    await db.insert(blogs).values({ title, author: user.name, userId, url })
 }
 
 export const getBlogById = async (id: number) => {
