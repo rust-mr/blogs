@@ -1,15 +1,13 @@
 ﻿import { desc, eq } from "drizzle-orm"
 import { db } from "../../db"
 import { blogs, users } from "../../db/schema"
+import { getCurrentUser } from "./session"
 
 
 export const addBlog = async (title: string, userId: number, url: string) => {
-    const user = await db.query.users.findFirst({
-        where: eq(users.id, userId),
-    })
-
+    const user = await getCurrentUser()
     if (!user) {
-        throw new Error(`User with id ${userId} not found`)
+        throw new Error("Not logged in")
     }
 
     await db.insert(blogs).values({ title, author: user.name, userId, url })
