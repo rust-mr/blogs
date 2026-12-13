@@ -16,7 +16,7 @@ const UserSelect = async () => {
     )
 }
 
-const NewNote = () => {
+const NewBlog = () => {
     return (
         <div>
             <h2>Create a blog</h2>
@@ -47,4 +47,4 @@ const NewNote = () => {
     )
 }
 
-export default NewNote
+export default NewBlog

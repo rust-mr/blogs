@@ -15,7 +15,7 @@ export const getUserWithBlogs = async (username: string) => {
     })
 }
 
-export const getNotesByUserId = async (userId: number) => {
+export const getBlogsByUserId = async (userId: number) => {
     return db.query.blogs.findMany({
         where: eq(blogs.userId, userId),
     })
